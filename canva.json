@@ -1,0 +1,280 @@
+{
+  "app": "canva",
+  "name": "Canva",
+  "kind": "web",
+  "domainHints": [
+    "www.canva.com",
+    "canva.com"
+  ],
+  "shortcuts": {
+    "undo": "mod+z",
+    "redo": "mod+y",
+    "redo_alternate": "mod+shift+z",
+    "save": "mod+s",
+    "select_all": "mod+a",
+    "toggle_side_panel": "mod+/",
+    "add_text_box": "t",
+    "add_rectangle": "r",
+    "add_line": "l",
+    "add_elbowed_line": {
+      "default": "shift+\\",
+      "darwin": "cmd+\\"
+    },
+    "add_circle": "c",
+    "add_sticky_note": "s",
+    "add_link": "mod+k",
+    "add_empty_page": "mod+Return",
+    "delete_empty_page": {
+      "default": "ctrl+Backspace",
+      "darwin": "cmd+Backspace"
+    },
+    "add_page_break_in_doc": "mod+Return",
+    "open_quick_actions": "/",
+    "open_quick_actions_alternate": "mod+e",
+    "focus_editor_toolbar": "mod+F1",
+    "focus_canvas": "mod+F2",
+    "focus_side_panel": "mod+F3",
+    "next_editor_surface": "mod+F6",
+    "previous_editor_surface": "mod+shift+F6",
+    "open_more_actions_menu": "shift+F10",
+    "show_layers": "alt+1",
+    "lock_guides": "mod+alt+;",
+    "jump_to_comment_on_selection": "mod+alt+j",
+    "go_to_page": "mod+alt+g",
+    "toggle_page_duration": "alt+d",
+    "print": "mod+p",
+    "delete_selected_elements": "Delete",
+    "toggle_element_multi_select": "F8",
+    "multi_select_closest_up": "shift+w",
+    "multi_select_closest_left": "shift+a",
+    "multi_select_closest_down": "shift+s",
+    "multi_select_closest_right": "shift+d",
+    "duplicate_selected_elements": "mod+d",
+    "group_elements": "mod+g",
+    "ungroup_elements": "mod+shift+g",
+    "lock_element": "alt+shift+l",
+    "bring_forward": "mod+]",
+    "send_backward": "mod+[",
+    "bring_to_front": "mod+alt+]",
+    "send_to_back": "mod+alt+[",
+    "tidy_up_elements": "alt+shift+t",
+    "select_next_element": "Tab",
+    "select_previous_element": "shift+Tab",
+    "nudge_left": "Left",
+    "nudge_right": "Right",
+    "nudge_up": "Up",
+    "nudge_down": "Down",
+    "nudge_left_large": "shift+Left",
+    "nudge_right_large": "shift+Right",
+    "nudge_up_large": "shift+Up",
+    "nudge_down_large": "shift+Down",
+    "rotate_left": "alt+,",
+    "rotate_right": "alt+.",
+    "rotate_left_large": "alt+shift+,",
+    "rotate_right_large": "alt+shift+.",
+    "toggle_proportional_resize": "F2",
+    "resize_left": "mod+Left",
+    "resize_right": "mod+Right",
+    "resize_up": "mod+Up",
+    "resize_down": "mod+Down",
+    "resize_left_large": "mod+shift+Left",
+    "resize_right_large": "mod+shift+Right",
+    "resize_up_large": "mod+shift+Up",
+    "resize_down_large": "mod+shift+Down",
+    "open_font_menu": "mod+shift+f",
+    "find_and_replace": "mod+f",
+    "bold": "mod+b",
+    "italic": "mod+i",
+    "underline": "mod+u",
+    "strikethrough": "mod+shift+s",
+    "subscript": "mod+,",
+    "superscript": "mod+.",
+    "uppercase": "mod+shift+k",
+    "align_left": "mod+shift+l",
+    "align_center": "mod+shift+c",
+    "align_right": "mod+shift+r",
+    "decrease_font_size": "mod+shift+,",
+    "increase_font_size": "mod+shift+.",
+    "decrease_line_spacing": "mod+alt+Down",
+    "increase_line_spacing": "mod+alt+Up",
+    "decrease_letter_spacing": "mod+alt+,",
+    "increase_letter_spacing": "mod+alt+.",
+    "anchor_text_top": "mod+shift+h",
+    "anchor_text_middle": "mod+shift+m",
+    "anchor_text_bottom": "mod+shift+b",
+    "numbered_list": "mod+shift+7",
+    "bulleted_list": "mod+shift+8",
+    "checklist": {
+      "win32": "ctrl+shift+9"
+    },
+    "copy_text_style": "mod+alt+c",
+    "paste_text_style": "mod+alt+v",
+    "doc_body_text_style": "mod+alt+0",
+    "doc_title_style_h1": "mod+alt+1",
+    "doc_subtitle_style_h2": "mod+alt+2",
+    "doc_heading_style_h3": "mod+alt+3",
+    "doc_subheading_style_h4": "mod+alt+4",
+    "doc_section_header_style_h5": "mod+alt+5",
+    "play_or_pause_video": "Space",
+    "mute_or_unmute_video": "m",
+    "zoom_in": "mod+Plus",
+    "zoom_out": "mod+-",
+    "zoom_to_actual_size": "mod+0",
+    "zoom_to_fit": "mod+alt+0",
+    "zoom_to_fill": "mod+shift+0",
+    "show_rulers_and_guides": "shift+r",
+    "scrolling_view": "mod+alt+1",
+    "thumbnail_view": "mod+alt+2",
+    "grid_view": "mod+alt+3",
+    "presentation_mode": "mod+alt+p",
+    "add_comment": "mod+alt+n",
+    "add_emoji_in_comment": "shift+;",
+    "new_line_in_comment": "shift+Return",
+    "submit_comment": {
+      "darwin": "cmd+Return"
+    }
+  },
+  "consequential": [
+    "delete_selected_elements",
+    "delete_empty_page",
+    "submit_comment",
+    "print"
+  ],
+  "essentials": [
+    "open_quick_actions",
+    "undo",
+    "add_text_box",
+    "duplicate_selected_elements",
+    "delete_selected_elements",
+    "focus_canvas",
+    "zoom_to_fit",
+    "presentation_mode"
+  ],
+  "workflows": {
+    "quick_action": {
+      "name": "find and insert an element, template or feature",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "/",
+          "note": "Quick actions; mod+e also opens it"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        },
+        {
+          "type": "typeAtFocus",
+          "field": "what to find, such as heart or background remover"
+        },
+        {
+          "type": "wait",
+          "ms": 700
+        },
+        {
+          "type": "verify",
+          "name": "quick_action_suggestions_shown"
+        },
+        {
+          "type": "pressKey",
+          "key": "Return",
+          "note": "picks the highlighted suggestion; arrow keys move the highlight"
+        }
+      ]
+    },
+    "add_text": {
+      "name": "add a text box to the page",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "mod+F2",
+          "note": "move focus to the canvas first"
+        },
+        {
+          "type": "wait",
+          "ms": 200
+        },
+        {
+          "type": "pressKey",
+          "key": "t"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        },
+        {
+          "type": "verify",
+          "name": "new_text_box_selected"
+        }
+      ]
+    },
+    "move_between_elements": {
+      "name": "select elements on a page with the keyboard",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "mod+F2",
+          "note": "focus the canvas"
+        },
+        {
+          "type": "pressKey",
+          "key": "Return"
+        },
+        {
+          "type": "pressKey",
+          "key": "Return",
+          "note": "pressing Enter twice selects an element on the page"
+        },
+        {
+          "type": "pressKey",
+          "key": "Tab",
+          "note": "next element; shift+Tab goes back, Escape returns to page selection"
+        },
+        {
+          "type": "verify",
+          "name": "element_selected"
+        }
+      ]
+    },
+    "add_comment": {
+      "name": "comment on the selected element",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "mod+alt+n"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        },
+        {
+          "type": "typeAtFocus",
+          "field": "comment text"
+        },
+        {
+          "type": "verify",
+          "name": "comment_text_entered",
+          "note": "posting it is a separate step: cmd+Return on macOS or the comment's send button"
+        }
+      ]
+    }
+  },
+  "tips": [
+    "Single-letter keys add elements: t text, r rectangle, l line, c circle, s sticky note. / or mod+e opens Quick actions, a search box for elements, templates and features; arrow keys and Enter pick a suggestion.",
+    "mod+Return adds a blank page in most designs; in a Canva Doc the same keys insert a page break.",
+    "The heading and body style keys (mod+alt+0 to 5) work only in Canva Docs. The checklist key is listed for Windows only.",
+    "mod+alt+1 shows the scrolling page view, while alt+1 without mod opens the Layers list.",
+    "The editor has surfaces (menu bar, side panel, canvas, editor toolbar, status bar, page navigator); mod+F6 and mod+shift+F6 cycle through them. mod+F1 and shift+F10 need an element selected.",
+    "With focus on the canvas, Enter then the arrow keys move between pages; Enter twice selects an element and Escape goes back to page selection.",
+    "F8 turns keyboard multi-select on or off; shift+w, a, s or d then adds the closest element above, left, below or right.",
+    "F2 switches arrow-key resizing between proportional and single-axis.",
+    "The Windows tab of the help page prints Command for submitting a comment, so that key is listed for macOS only.",
+    "Shortcuts are listed for the editor in a desktop browser; the Canva desktop app adds its own tab and window keys that do not apply on the website."
+  ],
+  "sources": [
+    "https://www.canva.com/help/canva-keyboard-shortcuts/",
+    "https://www.canva.com/help/screen-reader-editor/",
+    "https://www.canva.com/help/slash-magic-shortcut-commands/"
+  ],
+  "lastVerified": "2026-12-13"
+}

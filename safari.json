@@ -1,0 +1,123 @@
+{
+  "app": "safari",
+  "name": "Safari",
+  "kind": "desktop",
+  "os": ["darwin"],
+  "processNames": ["Safari"],
+  "shortcuts": {
+    "new_tab": "mod+t",
+    "new_window": "mod+n",
+    "new_private_window": "mod+shift+n",
+    "reopen_closed_tab_or_window": "mod+shift+t",
+    "close_tab": "mod+w",
+    "close_all_windows": "mod+alt+w",
+    "quit_safari": "mod+q",
+    "next_tab": "ctrl+Tab",
+    "previous_tab": "ctrl+shift+Tab",
+    "next_tab_alternate": "mod+shift+]",
+    "previous_tab_alternate": "mod+shift+[",
+    "go_to_tab_1": "mod+1",
+    "go_to_tab_2": "mod+2",
+    "go_to_tab_3": "mod+3",
+    "go_to_last_tab": "mod+9",
+    "show_tab_overview": "mod+shift+\\",
+    "switch_safari_window": "mod+`",
+    "minimize_window": "mod+m",
+    "hide_safari": "mod+h",
+    "back": "mod+[",
+    "forward": "mod+]",
+    "reload": "mod+r",
+    "go_to_home_page": "mod+shift+h",
+    "focus_smart_search_field": "mod+l",
+    "restore_current_address": "Escape",
+    "smart_search_open_in_new_tab": "mod+Return",
+    "smart_search_open_in_new_active_tab": "mod+shift+Return",
+    "find_on_page": "mod+f",
+    "find_next": "mod+g",
+    "find_previous": "mod+shift+g",
+    "show_history": "mod+y",
+    "add_bookmark": "mod+d",
+    "toggle_bookmarks_sidebar": "ctrl+mod+1",
+    "toggle_reading_list_sidebar": "ctrl+mod+2",
+    "add_page_to_reading_list": "mod+shift+d",
+    "toggle_reader": "mod+shift+r",
+    "close_reader": "Escape",
+    "open_settings": "mod+,",
+    "print": "mod+p",
+    "save_page": "mod+s",
+    "open_file": "mod+o",
+    "copy": "mod+c",
+    "paste": "mod+v",
+    "undo": "mod+z",
+    "redo": "mod+shift+z",
+    "zoom_in": "mod+Plus",
+    "zoom_out": "mod+-",
+    "reset_zoom": "mod+0",
+    "toggle_full_screen": "ctrl+mod+f",
+    "exit_full_screen": "Escape",
+    "scroll_down_one_screen": "Space",
+    "scroll_up_one_screen": "shift+Space",
+    "scroll_down_larger_step": "alt+Down",
+    "scroll_up_larger_step": "alt+Up",
+    "go_to_page_top": "mod+Up",
+    "go_to_page_bottom": "mod+Down",
+    "next_field_or_menu": "Tab",
+    "next_field_menu_or_link": "alt+Tab"
+  },
+  "consequential": ["close_tab", "close_all_windows", "quit_safari"],
+  "essentials": ["focus_smart_search_field", "new_tab", "next_tab", "previous_tab", "back", "find_on_page", "reopen_closed_tab_or_window", "show_history"],
+  "workflows": {
+    "open_url_in_new_tab": {
+      "name": "open a web address in a new tab",
+      "steps": [
+        { "type": "pressKey", "key": "mod+t", "note": "opens a new tab and switches to it" },
+        { "type": "pressKey", "key": "mod+l", "note": "selects the Smart Search field" },
+        { "type": "typeAtFocus", "field": "web address or search" },
+        { "type": "pressKey", "key": "Return" }
+      ]
+    },
+    "open_url_in_current_tab": {
+      "name": "go to a web address in the current tab",
+      "steps": [
+        { "type": "pressKey", "key": "mod+l", "note": "selects the Smart Search field" },
+        { "type": "typeAtFocus", "field": "web address or search" },
+        { "type": "pressKey", "key": "Return", "note": "mod+Return opens it in a new tab instead" }
+      ]
+    },
+    "find_on_page": {
+      "name": "find text on the current page",
+      "steps": [
+        { "type": "pressKey", "key": "mod+f" },
+        { "type": "typeAtFocus", "field": "search text" },
+        { "type": "pressKey", "key": "Return", "note": "Return or mod+g steps to the next match" }
+      ]
+    },
+    "read_in_reader": {
+      "name": "read the current article in Reader",
+      "steps": [
+        { "type": "pressKey", "key": "mod+shift+r", "note": "turns Reader on when the page supports it" },
+        { "type": "verify", "name": "reader_layout_shown", "note": "the page shows the Reader layout" },
+        { "type": "pressKey", "key": "Escape", "note": "leaves Reader" }
+      ]
+    }
+  },
+  "tips": [
+    "These are the browser's own keys; web pages can define their own shortcuts on top of them.",
+    "The address bar is called the Smart Search field; mod+l selects it and Escape restores the page's address while typing.",
+    "mod+shift+t reopens the last closed tab, or the last closed window; pressing it again steps further back.",
+    "mod+w closes only the active tab; mod+alt+w closes every Safari window.",
+    "mod+1 to mod+8 pick a tab by position; mod+9 picks the last tab.",
+    "mod+shift+d adds the page to Reading List, not to bookmarks; mod+d makes a bookmark.",
+    "Bookmarks and Reading List share the sidebar: ctrl+mod+1 shows bookmarks, ctrl+mod+2 shows Reading List.",
+    "Text-only zoom has no key: hold Option and use the View menu's Make Text Bigger or Smaller.",
+    "Option-click a link downloads its file; Command-click opens a link or bookmark in a new tab, and Shift-Command-click also switches to it.",
+    "Press and hold the Back or Forward button to see recent pages; hold Option first to list them by address."
+  ],
+  "sources": [
+    "https://support.apple.com/guide/safari/cpsh003/mac",
+    "https://support.apple.com/guide/mac-help/mchlgtd_web01/mac",
+    "https://support.apple.com/102564",
+    "https://support.apple.com/102650"
+  ],
+  "lastVerified": "2026-12-13"
+}

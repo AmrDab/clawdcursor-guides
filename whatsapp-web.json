@@ -68,14 +68,108 @@
     "archive_chat",
     "lock_screen"
   ],
-  "essentials": ["new_chat", "search_chat", "extended_search", "new_group", "close_chat", "mark_chat_as_unread", "pin_chat", "open_profile_and_about"],
+  "essentials": [
+    "new_chat",
+    "search_chat",
+    "extended_search",
+    "new_group",
+    "close_chat",
+    "mark_chat_as_unread",
+    "pin_chat",
+    "open_profile_and_about"
+  ],
   "tips": [
     "All keys of a shortcut are pressed together.",
     "The vendor lists keys for Windows and Mac only; the Windows keys are given here as the default for other systems.",
-    "The vendor page gives an incomplete Windows shortcut for Settings, so it is listed for Mac only."
+    "The vendor page gives an incomplete Windows shortcut for Settings, so it is listed for Mac only.",
+    "These keys are for WhatsApp in a browser. The Windows and Mac desktop apps use a different set (for example, archive is ctrl+shift+a in the Windows app), so they do not carry over.",
+    "Message formatting is typed as markers: _italic_, *bold*, ~strikethrough~, triple backticks for monospace, single backticks for inline code, and > plus a space for a quote.",
+    "Lists are typed too: * or - plus a space starts a bullet, and a number, a period and a space starts a numbered item.",
+    "Double-clicking a word in the message field opens a small menu with Bold, Italic, Strikethrough and Inline code.",
+    "Search covers messages, groups in common, photos, videos, links, documents and polls; typing a contact's name also lists the groups you share with them.",
+    "Inside an open chat, the search panel has a calendar button that jumps to messages from a chosen date.",
+    "Archived chats stay out of the main list; a chat that search does not find may be under Archived."
   ],
   "sources": [
-    "https://faq.whatsapp.com/6204576529560565/?cms_platform=web"
+    "https://faq.whatsapp.com/6204576529560565/?cms_platform=web",
+    "https://faq.whatsapp.com/539178204879377/?cms_platform=web",
+    "https://faq.whatsapp.com/1131773267485499/?cms_platform=web"
   ],
-  "lastVerified": "2026-11-18"
+  "lastVerified": "2026-12-13",
+  "workflows": {
+    "start_new_chat": {
+      "name": "open a chat with a contact",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "ctrl+alt+n",
+          "note": "new chat; on macOS cmd+ctrl+n"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        },
+        {
+          "type": "typeAtFocus",
+          "field": "contact name or number"
+        },
+        {
+          "type": "wait",
+          "ms": 500
+        },
+        {
+          "type": "verify",
+          "name": "matching_contact_listed"
+        },
+        {
+          "type": "pressKey",
+          "key": "Return"
+        }
+      ]
+    },
+    "search_chats": {
+      "name": "search chats and messages",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "ctrl+alt+shift+f",
+          "note": "search chat; on macOS cmd+ctrl+/"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        },
+        {
+          "type": "typeAtFocus",
+          "field": "word or phrase"
+        },
+        {
+          "type": "wait",
+          "ms": 500
+        },
+        {
+          "type": "verify",
+          "name": "search_results_shown"
+        }
+      ]
+    },
+    "add_emoji": {
+      "name": "insert an emoji into the message being typed",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "ctrl+alt+e",
+          "note": "emoji panel; on macOS cmd+ctrl+e"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        },
+        {
+          "type": "verify",
+          "name": "emoji_panel_open"
+        }
+      ]
+    }
+  }
 }

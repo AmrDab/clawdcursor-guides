@@ -1,0 +1,129 @@
+{
+  "app": "asana",
+  "name": "Asana",
+  "kind": "web",
+  "domainHints": ["app.asana.com"],
+  "shortcuts": {
+    "show_keyboard_shortcuts": "mod+/",
+    "quick_add": "Tab q",
+    "search": "Tab /",
+    "go_to_my_tasks": "Tab z",
+    "go_to_inbox": "Tab i",
+    "go_to_home": "Tab h",
+    "collapse_sidebar": "Tab o",
+    "close_task_details": "Escape",
+    "enter_focus_mode": "Tab x",
+    "enable_list_field_navigation": "Right Right",
+    "create_task_below": "Return",
+    "create_task_above": "shift+Return",
+    "create_section": "Tab n",
+    "select_previous_task": "Up",
+    "select_next_task": "Down",
+    "extend_selection_up": "shift+Up",
+    "extend_selection_down": "shift+Down",
+    "move_selected_tasks_up": "mod+Up",
+    "move_selected_tasks_down": "mod+Down",
+    "move_selected_tasks_to_section_above": "mod+shift+Up",
+    "move_selected_tasks_to_section_below": "mod+shift+Down",
+    "copy_selected_tasks": "mod+c",
+    "paste_tasks_one_per_line": "mod+v",
+    "open_task_details": "Tab Return",
+    "complete_selected_tasks": "mod+Return",
+    "delete_selected_tasks": "Tab Delete",
+    "set_due_date": "Tab d",
+    "assign_task": "Tab a",
+    "assign_task_to_me": "Tab m",
+    "jump_to_task_description": "Tab r",
+    "like_task": "Tab k",
+    "comment_on_task": "Tab c",
+    "post_comment": "Tab Return",
+    "add_collaborators": "Tab f",
+    "join_task": "Tab j",
+    "leave_task": "Tab l",
+    "add_tag": "Tab t",
+    "add_task_to_project": "Tab p",
+    "add_or_focus_subtasks": "Tab s",
+    "inbox_previous_item": "k",
+    "inbox_next_item": "j",
+    "inbox_open_activity_tab": "a",
+    "inbox_open_archive_tab": "d",
+    "inbox_join_or_leave_task": "f",
+    "inbox_archive_item": "e",
+    "inbox_move_to_inbox": "u"
+  },
+  "consequential": [
+    "complete_selected_tasks",
+    "delete_selected_tasks",
+    "post_comment",
+    "leave_task",
+    "inbox_join_or_leave_task",
+    "inbox_archive_item"
+  ],
+  "essentials": [
+    "quick_add",
+    "search",
+    "go_to_my_tasks",
+    "go_to_inbox",
+    "open_task_details",
+    "assign_task",
+    "set_due_date",
+    "complete_selected_tasks"
+  ],
+  "workflows": {
+    "quick_add_task": {
+      "name": "add a task from anywhere with Quick add",
+      "steps": [
+        { "type": "pressKey", "key": "Tab q", "note": "opens the Quick add dialog" },
+        { "type": "wait", "ms": 400 },
+        { "type": "typeAtFocus", "field": "task name" },
+        { "type": "verify", "name": "quick_add_dialog_shows_task_name" }
+      ]
+    },
+    "find_project_or_task": {
+      "name": "search for a project, tag, person or task",
+      "steps": [
+        { "type": "pressKey", "key": "Tab /", "note": "focuses the search bar" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "query" },
+        { "type": "wait", "ms": 500 },
+        { "type": "pressKey", "key": "Return" }
+      ]
+    },
+    "comment_on_selected_task": {
+      "name": "write and post a comment on the selected task",
+      "steps": [
+        { "type": "pressKey", "key": "Tab c", "note": "focuses the comment field of the selected task" },
+        { "type": "wait", "ms": 400 },
+        { "type": "typeAtFocus", "field": "comment" },
+        { "type": "verify", "name": "comment_text_is_correct" },
+        { "type": "pressKey", "key": "Tab Return", "note": "posts the comment" }
+      ]
+    },
+    "add_task_in_list": {
+      "name": "add a task under the selected task in a list",
+      "steps": [
+        { "type": "pressKey", "key": "Return", "note": "new task below the selected one" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "task name" },
+        { "type": "pressKey", "key": "Escape" }
+      ]
+    }
+  },
+  "tips": [
+    "Asana's help writes most shortcuts as Tab plus a letter (Tab-Q). They are listed here as \"Tab q\"; if pressing Tab and then the letter does nothing, hold Tab down while pressing the letter.",
+    "Tab shortcuts act on the selected task or the open task details; pick a task with Up or Down first.",
+    "Tab Return opens task details from a list, but inside the comment field the same keys post the comment.",
+    "The single-letter keys (j, k, a, d, f, e, u) work only in Inbox; elsewhere they type text or do nothing.",
+    "In Inbox, i also archives an item, the same as e.",
+    "Pressing Right twice in list view turns on field-by-field navigation with the arrow keys.",
+    "Tab s adds a subtask in task details and moves focus to the subtasks; Tab x opens the task in full screen focus mode.",
+    "Pasting text with one line per row into a list creates one task per line.",
+    "Some shortcuts may not work with a keyboard set to a non-English input. mod+/ shows the full list in the app.",
+    "Escape closes task details or collapses the right pane."
+  ],
+  "sources": [
+    "https://help.asana.com/s/article/keyboard-shortcuts",
+    "https://help.asana.com/s/article/asana-overview-for-screen-reader-users"
+  ],
+  "lastVerified": "2026-12-13"
+}

@@ -2,7 +2,10 @@
   "app": "jira",
   "name": "Jira",
   "kind": "web",
-  "domainHints": ["*.atlassian.net/jira", "*.atlassian.net/browse"],
+  "domainHints": [
+    "*.atlassian.net/jira",
+    "*.atlassian.net/browse"
+  ],
   "shortcuts": {
     "show_keyboard_shortcuts": "?",
     "create_work_item": "c",
@@ -30,9 +33,30 @@
     "editor_redo": "mod+shift+z",
     "editor_paste_plain_text": "mod+shift+v",
     "editor_indent_list_item": "Tab",
-    "editor_outdent_list_item": "shift+Tab"
+    "editor_outdent_list_item": "shift+Tab",
+    "editor_quick_insert": "/",
+    "editor_mention": "@",
+    "editor_emoji": ":",
+    "plan_filter_by_keyword": "mod+f",
+    "plan_center_timeline_on_today": "t",
+    "plan_open_fields_menu": "a",
+    "plan_timeline_weeks": "w",
+    "plan_timeline_months": "m",
+    "plan_timeline_quarters": "q",
+    "plan_timeline_years": "y",
+    "plan_timeline_custom_range": "x",
+    "plan_review_changes": "r"
   },
-  "essentials": ["create_work_item", "next_work_item", "previous_work_item", "open_selected_work_item", "add_comment", "assign_work_item_to_me", "assign_work_item", "next_column"],
+  "essentials": [
+    "create_work_item",
+    "next_work_item",
+    "previous_work_item",
+    "open_selected_work_item",
+    "add_comment",
+    "assign_work_item_to_me",
+    "assign_work_item",
+    "next_column"
+  ],
   "workflows": {
     "comment_on_selected_work_item": {
       "name": "start a comment on the selected or open work item",
@@ -52,6 +76,65 @@
           "note": "the vendor pages give no key for saving the comment"
         }
       ]
+    },
+    "create_work_item": {
+      "name": "open the create dialog and enter a summary",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "c",
+          "note": "opens the create work item dialog"
+        },
+        {
+          "type": "wait",
+          "ms": 800
+        },
+        {
+          "type": "typeAtFocus",
+          "field": "summary"
+        },
+        {
+          "type": "verify",
+          "name": "create_dialog_fields_correct",
+          "note": "check space and work type before creating"
+        }
+      ]
+    },
+    "assign_selected_to_me": {
+      "name": "assign the selected work item to yourself",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "j",
+          "note": "move down the list until the right work item is selected"
+        },
+        {
+          "type": "verify",
+          "name": "intended_work_item_selected"
+        },
+        {
+          "type": "pressKey",
+          "key": "i"
+        }
+      ]
+    },
+    "filter_plan_by_keyword": {
+      "name": "filter a plan's work items by keyword",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "mod+f",
+          "note": "plan keyword filter; plan shortcuts must be turned on"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        },
+        {
+          "type": "typeAtFocus",
+          "field": "keyword"
+        }
+      ]
     }
   },
   "tips": [
@@ -59,11 +142,18 @@
     "Shortcuts can be switched off in that dialog; if single keys do nothing, check that the toggle there is on.",
     "Some shortcuts need specific permissions or installed apps, so not every key works for every account.",
     "In the text editor: / opens quick insert (tables, images and more), @ mentions a person, : inserts an emoji.",
-    "The editor accepts Markdown: **bold**, *italic*, `code`, \"# \" to \"###### \" headings, \"* \" or \"- \" bullets, \"1. \" numbered, \"[]\" action item, \"> \" quote, --- rule, ``` code block."
+    "The editor accepts Markdown: **bold**, *italic*, `code`, \"# \" to \"###### \" headings, \"* \" or \"- \" bullets, \"1. \" numbered, \"[]\" action item, \"> \" quote, --- rule, ``` code block.",
+    "The editor converts Markdown as you type and accepts pasted raw Markdown, but formatted text cannot be turned back into Markdown. Tab and shift+Tab indent and outdent list items.",
+    "Editor shortcuts override the browser's own only while the cursor is in the text editor.",
+    "Plan shortcuts (t, a, w, m, q, y, x, r, mod+f) work only in a plan on Premium or Enterprise, after keyboard shortcuts are turned on in settings; there a and m change the view instead of assigning or commenting.",
+    "Some shortcuts use a browser modifier: Alt+Shift in Chrome and Firefox on Windows and Linux, Ctrl+Option in Chrome and Safari on macOS, Ctrl in Firefox on macOS. A modifier shortcut that targets a link needs Return to finish.",
+    "Shortcuts from third-party apps may not work in Jira."
   ],
   "sources": [
     "https://support.atlassian.com/jira-software-cloud/docs/use-keyboard-shortcuts/",
-    "https://support.atlassian.com/jira-software-cloud/docs/markdown-and-keyboard-shortcuts/"
+    "https://support.atlassian.com/jira-software-cloud/docs/markdown-and-keyboard-shortcuts/",
+    "https://support.atlassian.com/jira-software-cloud/docs/what-keyboard-shortcuts-are-available-in-advanced-roadmaps/",
+    "https://support.atlassian.com/jira-core-cloud/docs/use-keyboard-shortcuts/"
   ],
-  "lastVerified": "2026-11-18"
+  "lastVerified": "2026-12-13"
 }

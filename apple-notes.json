@@ -1,0 +1,108 @@
+{
+  "app": "apple-notes",
+  "name": "Apple Notes",
+  "kind": "desktop",
+  "os": ["darwin"],
+  "processNames": ["Notes"],
+  "shortcuts": {
+    "new_note": "mod+n",
+    "duplicate_note": "mod+d",
+    "new_folder": "mod+shift+n",
+    "toggle_sidebar": "ctrl+mod+s",
+    "show_main_window": "mod+0",
+    "list_view": "mod+1",
+    "gallery_view": "mod+2",
+    "show_attachments": "mod+3",
+    "search_all_notes": "mod+alt+f",
+    "cycle_sidebar_list_search": "Tab",
+    "edit_selected_note": "Return",
+    "back_to_notes_list": "mod+Return",
+    "print_note": "mod+p",
+    "toggle_shared_note_highlights": "ctrl+mod+i",
+    "toggle_shared_note_activity": "ctrl+mod+k",
+    "forward_to_linked_note": "mod+alt+]",
+    "back_to_linking_note": "mod+alt+[",
+    "attach_file": "mod+shift+a",
+    "add_link": "mod+k",
+    "insert_divider": "mod+l",
+    "insert_table": "mod+alt+t",
+    "title_style": "mod+shift+t",
+    "heading_style": "mod+shift+h",
+    "subheading_style": "mod+shift+j",
+    "body_style": "mod+shift+b",
+    "monostyled_style": "mod+shift+m",
+    "bulleted_list": "mod+shift+7",
+    "dashed_list": "mod+shift+8",
+    "numbered_list": "mod+shift+9",
+    "checklist": "mod+shift+l",
+    "block_quote": "mod+'",
+    "increase_font_size": "mod+Plus",
+    "decrease_font_size": "mod+-",
+    "indent_list_item": "mod+]",
+    "outdent_list_item": "mod+[",
+    "line_break_in_list_item": "shift+Return",
+    "tab_character_in_list_item": "alt+Tab",
+    "toggle_checklist_item": "mod+shift+u",
+    "move_list_item_up": "ctrl+mod+Up",
+    "move_list_item_down": "ctrl+mod+Down",
+    "zoom_in_note": "mod+shift+.",
+    "zoom_out_note": "mod+shift+,",
+    "reset_note_zoom": "mod+shift+0",
+    "table_next_row": "Return",
+    "table_previous_row": "shift+Return",
+    "table_new_paragraph_in_cell": "alt+Return",
+    "table_add_row_above": "mod+alt+Up",
+    "table_add_row_below": "mod+alt+Down",
+    "table_add_column_right": "mod+alt+Right",
+    "table_add_column_left": "mod+alt+Left",
+    "table_next_cell": "Tab",
+    "table_previous_cell": "shift+Tab",
+    "select_cell_contents": "mod+a",
+    "select_whole_table": "mod+a mod+a"
+  },
+  "essentials": ["new_note", "search_all_notes", "checklist", "toggle_checklist_item", "heading_style", "bulleted_list", "add_link", "toggle_sidebar"],
+  "workflows": {
+    "create_note": {
+      "name": "create a note and type into it",
+      "steps": [
+        { "type": "pressKey", "key": "mod+n" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "first line, which becomes the note title" },
+        { "type": "pressKey", "key": "Return" },
+        { "type": "typeAtFocus", "field": "note body" }
+      ]
+    },
+    "search_notes": {
+      "name": "search all notes",
+      "steps": [
+        { "type": "pressKey", "key": "mod+alt+f" },
+        { "type": "wait", "ms": 200 },
+        { "type": "typeAtFocus", "field": "query" },
+        { "type": "pressKey", "key": "Return" }
+      ]
+    },
+    "make_checklist": {
+      "name": "start a checklist in the open note",
+      "steps": [
+        { "type": "pressKey", "key": "mod+shift+l", "note": "turns the current line into a checklist item" },
+        { "type": "typeAtFocus", "field": "item text" },
+        { "type": "pressKey", "key": "Return", "note": "adds the next item" },
+        { "type": "typeAtFocus", "field": "item text" }
+      ]
+    }
+  },
+  "tips": [
+    "Tab moves between the sidebar, the notes list and the search field only while no note text is being edited; inside a list item it indents, and inside a table it moves to the next cell.",
+    "Return on a note selected in the list or gallery puts the cursor at the end of its text; mod+Return goes back to the notes list.",
+    "Pinning, deleting and sharing a note have no keyboard shortcut; they are buttons shown by a two-finger swipe on the note in the list.",
+    "Inside a table, Return moves down a row and adds a new row at the bottom; outside a table it starts a new line.",
+    "mod+a in a table cell selects the cell's text; pressing it again selects the whole table. Outside a table it selects the whole note.",
+    "A Quick Note is created with Fn-Q; the Fn key has no chord form in this guide, so it is not listed as a shortcut.",
+    "mod+0 brings back the main Notes window when a note opened in its own window covers it.",
+    "Shortcuts can differ with other languages and keyboard layouts; the menu bar shows the keys in use."
+  ],
+  "sources": [
+    "https://support.apple.com/guide/notes/keyboard-shortcuts-and-gestures-apd46c25187e/mac"
+  ],
+  "lastVerified": "2026-12-13"
+}

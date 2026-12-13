@@ -14,7 +14,9 @@
       "default": "ctrl+l",
       "darwin": "cmd+shift+l"
     },
-    "show_keyboard_shortcuts": "mod+/",
+    "show_keyboard_shortcuts": "mod+\\",
+    "show_keyboard_shortcuts_with_shift": "shift+\\",
+    "open_help": "mod+/",
     "play_or_pause": "Space",
     "toggle_shuffle": {
       "default": "ctrl+s",
@@ -45,12 +47,25 @@
     "go_to_preferences": "mod+,",
     "toggle_now_playing_sidebar": "alt+shift+r",
     "toggle_library_sidebar": "alt+shift+l",
-    "log_out": "alt+shift+F6"
+    "log_out": "alt+shift+F6",
+    "go_to_previous_item": "Up",
+    "go_to_next_item": "Down",
+    "add_to_library": "Left",
+    "add_to_queue": "Right"
   },
   "consequential": [
     "log_out"
   ],
-  "essentials": ["open_search", "play_or_pause", "go_to_home", "go_to_library", "go_to_liked_songs", "go_to_queue", "like_current_song", "toggle_shuffle"],
+  "essentials": [
+    "open_search",
+    "play_or_pause",
+    "go_to_home",
+    "go_to_library",
+    "go_to_liked_songs",
+    "go_to_queue",
+    "like_current_song",
+    "toggle_shuffle"
+  ],
   "workflows": {
     "search_spotify": {
       "name": "search for a song, artist, album or playlist",
@@ -69,15 +84,54 @@
           "field": "query"
         }
       ]
+    },
+    "open_liked_songs": {
+      "name": "open Liked Songs",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "alt+shift+s",
+          "note": "goes to Liked Songs"
+        },
+        {
+          "type": "wait",
+          "ms": 500
+        },
+        {
+          "type": "verify",
+          "name": "liked_songs_page_open"
+        }
+      ]
+    },
+    "open_queue": {
+      "name": "open the play queue",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "alt+shift+q",
+          "note": "goes to the queue"
+        },
+        {
+          "type": "wait",
+          "ms": 500
+        },
+        {
+          "type": "verify",
+          "name": "queue_view_open"
+        }
+      ]
     }
   },
   "tips": [
     "The same shortcuts apply in the desktop app and in the web player.",
-    "mod+/ shows the full shortcut list inside Spotify; the vendor page lists only part of it.",
-    "The vendor page does not list keys for next track, previous track or volume; use the on-screen player controls or check the in-app list."
+    "mod+backslash, mod+?, shift+backslash or shift+? shows the full shortcut list inside Spotify; the vendor page lists only part of it.",
+    "Shuffle, repeat and go to search use different keys on Windows (ctrl) and macOS (alt for shuffle and repeat, cmd+shift+l for search).",
+    "The vendor page labels Up and Down as go to previous and go to next, and Left and Right as add to library and add to queue; it does not say whether they act on the selected row or the playing track.",
+    "The vendor page lists no keys for volume or seeking; use the on-screen player controls or check the in-app list.",
+    "alt+shift+b likes the current song, and pressing it again removes the like."
   ],
   "sources": [
     "https://support.spotify.com/us/article/keyboard-shortcuts/"
   ],
-  "lastVerified": "2026-11-18"
+  "lastVerified": "2026-12-13"
 }
