@@ -1,0 +1,222 @@
+{
+  "app": "confluence",
+  "name": "Confluence",
+  "kind": "web",
+  "domainHints": [
+    "*.atlassian.net/wiki"
+  ],
+  "shortcuts": {
+    "show_keyboard_shortcuts": "ctrl+?",
+    "show_editor_keyboard_shortcuts": "mod+/",
+    "quick_search": {
+      "default": "alt+shift+z",
+      "darwin": "ctrl+alt+z"
+    },
+    "open_notifications": "mod+alt+o",
+    "go_to_home": "mod+alt+h",
+    "open_recent_items": "mod+alt+g",
+    "open_starred_items": "mod+alt+8",
+    "open_space_overview": "mod+alt+v",
+    "toggle_sidebar": "ctrl+[",
+    "undo": "mod+z",
+    "redo": "mod+shift+z",
+    "create_page": {
+      "default": "",
+      "darwin": "ctrl+alt+c"
+    },
+    "create_live_doc": "ctrl+shift+d",
+    "create_blog_post": "mod+alt+shift+b",
+    "edit_page": "e",
+    "quick_insert": "/",
+    "add_comment": "mod+alt+c",
+    "next_comment": "ctrl+.",
+    "previous_comment": "ctrl+,",
+    "next_unread_comment": "mod+shift+u",
+    "toggle_inline_comments": "ctrl+]",
+    "select_comment": "mod+alt+e",
+    "watch_page": "mod+alt+w",
+    "share_page": "mod+alt+s",
+    "edit_labels": "ctrl+alt+a",
+    "view_attachments": {
+      "default": "",
+      "darwin": "ctrl+alt+t"
+    },
+    "favorite_content": "ctrl+alt+f",
+    "enter_presenter_mode": {
+      "default": "ctrl+alt+p",
+      "darwin": "cmd+alt+r"
+    },
+    "open_details_panel": "ctrl+shift+i",
+    "publish": "mod+Return",
+    "publish_with_note": "mod+shift+Return",
+    "find_and_replace": "mod+f",
+    "bold": "mod+b",
+    "italic": "mod+i",
+    "underline": "mod+u",
+    "strikethrough": "mod+shift+s",
+    "code": "mod+shift+m",
+    "subscript": "mod+shift+,",
+    "superscript": "mod+shift+.",
+    "indent": "Tab",
+    "outdent": "shift+Tab",
+    "paragraph": "mod+alt+0",
+    "heading_1": "mod+alt+1",
+    "heading_6": "mod+alt+6",
+    "numbered_list": "mod+shift+7",
+    "bullet_list": "mod+shift+8",
+    "quote": "mod+shift+9",
+    "align_left": "mod+shift+l",
+    "align_center": "mod+alt+e",
+    "align_right": "mod+alt+t",
+    "yellow_highlight": "mod+alt+y",
+    "insert_files_and_images": "mod+m",
+    "insert_link": "mod+k",
+    "insert_markup": "mod+shift+d",
+    "insert_macro": "mod+shift+a",
+    "insert_table": "mod+shift+i",
+    "table_add_row_above": "mod+alt+Up",
+    "table_add_row_below": "mod+alt+Down",
+    "table_add_column_after": "mod+alt+Right",
+    "table_add_column_before": "mod+alt+Left",
+    "table_focus_resize_handle": "mod+alt+shift+r",
+    "table_cell_options": "shift+F10",
+    "table_select_row": "mod+alt+shift+Left",
+    "table_select_column": "mod+alt+shift+Up",
+    "whiteboard_sticky_note_tool": "s",
+    "whiteboard_text_box_tool": "t",
+    "whiteboard_ellipse_tool": "e",
+    "whiteboard_line_tool": "l",
+    "whiteboard_hand_tool": "h",
+    "whiteboard_select_tool": "v",
+    "whiteboard_add_link": "mod+k",
+    "whiteboard_duplicate": "mod+alt+d",
+    "whiteboard_delete_selection": "Delete",
+    "whiteboard_select_all": "mod+a",
+    "whiteboard_lock_or_unlock": "mod+shift+l",
+    "whiteboard_zoom_in": "mod+Plus",
+    "whiteboard_zoom_out": "mod+-",
+    "whiteboard_zoom_to_100_percent": "mod+0",
+    "whiteboard_zoom_to_fit": "mod+shift+1",
+    "whiteboard_zoom_to_selection": "mod+shift+2",
+    "whiteboard_fullscreen": {
+      "default": "shift+f",
+      "darwin": "cmd+f"
+    },
+    "whiteboard_exit_fullscreen": "Escape",
+    "whiteboard_create_jira_work_item": "mod+j",
+    "whiteboard_bring_to_front": "mod+]",
+    "whiteboard_send_to_back": "mod+[",
+    "whiteboard_show_or_hide_interface": "mod+.",
+    "whiteboard_toggle_comments": "shift+m"
+  },
+  "consequential": [
+    "publish",
+    "publish_with_note",
+    "share_page",
+    "whiteboard_delete_selection",
+    "whiteboard_create_jira_work_item"
+  ],
+  "essentials": [
+    "quick_search",
+    "create_page",
+    "edit_page",
+    "publish",
+    "quick_insert",
+    "add_comment",
+    "insert_link",
+    "show_keyboard_shortcuts"
+  ],
+  "workflows": {
+    "edit_and_publish_page": {
+      "name": "edit the open page and publish the change",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "e",
+          "note": "opens the page in the editor"
+        },
+        {
+          "type": "wait",
+          "ms": 1500
+        },
+        {
+          "type": "typeAtFocus",
+          "field": "page content"
+        },
+        {
+          "type": "verify",
+          "name": "edits_look_correct"
+        },
+        {
+          "type": "pressKey",
+          "key": "mod+Return",
+          "note": "publishes the page"
+        }
+      ]
+    },
+    "insert_element_in_editor": {
+      "name": "insert a table, macro or other element while editing",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "/",
+          "note": "opens quick insert at the cursor"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        },
+        {
+          "type": "typeAtFocus",
+          "field": "element name, such as table"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        },
+        {
+          "type": "pressKey",
+          "key": "Return"
+        }
+      ]
+    },
+    "find_text_while_editing": {
+      "name": "find (and optionally replace) text in a page being edited",
+      "steps": [
+        {
+          "type": "pressKey",
+          "key": "mod+f",
+          "note": "opens find and replace in the editor"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        },
+        {
+          "type": "typeAtFocus",
+          "field": "text to find"
+        },
+        {
+          "type": "verify",
+          "name": "matches_highlighted"
+        }
+      ]
+    }
+  },
+  "tips": [
+    "There is no save key: changes are published with mod+Return, or mod+shift+Return to add a note. Most other editor keys work only while a page or live doc is open for editing.",
+    "When viewing a page, ? opens the shortcuts list; while editing, mod+/ opens the editing shortcuts. General shortcuts can be turned off in that dialog.",
+    "Quick search is alt+shift+z on Windows and ctrl+alt+z on macOS.",
+    "Several keys depend on context: mod+alt+e selects a comment when viewing but centers text while editing; ctrl+shift+i opens the details panel when viewing but inserts a table while editing.",
+    "On Windows ctrl+shift+d creates a live doc, while in the editor mod+shift+d inserts markup. mod+shift+m applies code formatting.",
+    "Create page and view attachments use the Windows key with Alt (C and T) on Windows, which this format cannot express; on macOS they are ctrl+alt+c and ctrl+alt+t.",
+    "Single letters are tools on a whiteboard (s sticky note, t text, e ellipse, l line, h hand, v select); on a page e opens the editor.",
+    "The editor accepts Markdown: # to ###### plus Space for headings, 1. or * plus Space for lists, > quote, three backticks code block, --- divider, [] action item, <> decision.",
+    "Autocomplete triggers in the editor: @ mentions a person, : inserts an emoji, ! adds an image or file, { inserts a macro, / opens quick insert."
+  ],
+  "sources": [
+    "https://support.atlassian.com/confluence-cloud/docs/keyboard-shortcuts-markdown-and-autocomplete/",
+    "https://support.atlassian.com/confluence-cloud/docs/format-text/"
+  ],
+  "lastVerified": "2026-12-13"
+}

@@ -5,6 +5,7 @@
   "domainHints": ["calendar.google.com"],
   "shortcuts": {
     "next_date_range": "j",
+    "previous_date_range": "p",
     "go_to_today": "t",
     "go_to_date": "g",
     "refresh_calendar": "r",
@@ -16,18 +17,36 @@
     "month_view": "m",
     "custom_view": "x",
     "agenda_view": "a",
+    "year_view": "y",
     "create_event": "c",
+    "choose_event_type": "shift+c",
     "open_event_details": "e",
     "delete_event": "Delete",
     "undo": "z",
     "save_event": "mod+s",
+    "save_event_alternate": "mod+Return",
     "back_to_calendar_grid": "Escape",
+    "jump_to_event_title_field": "alt+1",
+    "jump_to_event_date_time_field": "alt+2",
+    "jump_to_event_guests_field": "alt+3",
+    "jump_to_event_rooms_location_field": "alt+4",
+    "jump_to_event_description_field": "alt+5",
+    "jump_to_event_attachments_field": "alt+6",
+    "jump_to_event_notifications_field": "alt+7",
+    "open_event_context_menu": "shift+F10",
+    "rsvp_yes": "y",
+    "rsvp_yes_in_meeting_room": "r",
+    "rsvp_yes_joining_virtually": "v",
+    "rsvp_no": "n",
+    "rsvp_maybe": "m",
+    "join_meeting_from_context_menu": "j",
+    "show_shortcut_list": "mod+/",
     "focus_side_panel_next": "mod+alt+.",
     "focus_side_panel_previous": "mod+alt+,",
     "open_shortcut_help": "?"
   },
-  "consequential": ["delete_event", "save_event"],
-  "essentials": ["create_event", "save_event", "go_to_date", "go_to_today", "focus_search", "next_date_range", "open_event_details", "week_view"],
+  "consequential": ["delete_event", "save_event", "save_event_alternate", "rsvp_yes", "rsvp_yes_in_meeting_room", "rsvp_yes_joining_virtually", "rsvp_no", "rsvp_maybe"],
+  "essentials": ["create_event", "save_event", "go_to_date", "go_to_today", "focus_search", "next_date_range", "previous_date_range", "week_view"],
   "workflows": {
     "create_event": {
       "name": "create an event",
@@ -39,18 +58,51 @@
         { "type": "pressKey", "key": "mod+s", "note": "saves from the event details page" },
         { "type": "verify", "name": "event_saved" }
       ]
+    },
+    "go_to_date": {
+      "name": "jump to a specific date",
+      "steps": [
+        { "type": "pressKey", "key": "g", "note": "opens the Go to date dialog" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "date" },
+        { "type": "pressKey", "key": "Return" },
+        { "type": "verify", "name": "date_shown" }
+      ]
+    },
+    "search_events": {
+      "name": "search for events",
+      "steps": [
+        { "type": "pressKey", "key": "/" },
+        { "type": "typeAtFocus", "field": "query" },
+        { "type": "pressKey", "key": "Return" },
+        { "type": "verify", "name": "search_results_shown" }
+      ]
+    },
+    "add_guest_to_new_event": {
+      "name": "add a guest while editing an event",
+      "steps": [
+        { "type": "pressKey", "key": "alt+3", "note": "jumps to Guests; Alt+Shift+3 on a Chromebook, Option+3 on a Mac" },
+        { "type": "typeAtFocus", "field": "guest name or email" },
+        { "type": "wait", "ms": 500 },
+        { "type": "pressKey", "key": "Return", "note": "picks the highlighted suggestion" },
+        { "type": "verify", "name": "guest_added" }
+      ]
     }
   },
   "tips": [
     "Shortcuts work only after they are turned on: Settings > tick \"Enable keyboard shortcuts\" > Save.",
-    "Press ? to see every shortcut. The help page lists j or n for the next date range but no key for the previous one; read it from the ? list.",
-    "Views have two keys each: 1 or d (day), 2 or w (week), 3 or m (month), 4 or x (custom), 5 or a (agenda).",
-    "delete_event acts on the selected event; Backspace does the same. z undoes the last change.",
-    "mod+s saves only from the event details page, and Escape returns from that page to the calendar grid.",
+    "Press ? to see every shortcut. next_date_range is j or n; p goes back one day, week, month or year depending on the view.",
+    "Views have two keys each: 1 or d (day), 2 or w (week), 3 or m (month), 4 or x (custom), 5 or a (agenda, also called schedule), 6 or y (year).",
+    "delete_event acts on the selected event; Backspace does the same. A recurring event then asks whether to delete this one, this and following, or all. z undoes the last change.",
+    "save_event (mod+s or mod+Return) works only from the event details page, and Escape returns to the grid or discards a new event.",
+    "c opens a regular event page; shift+c opens a dialog to pick the event type (such as out of office).",
+    "Alt+1 to Alt+7 jump to event fields: title, date and time, guests, rooms and location, description, attachments, notifications. Chromebook uses Alt+Shift, Mac uses Option.",
+    "The RSVP keys y, r, v, n, m and j (join meeting) act inside an event's context menu, opened with Shift+F10, not on the bare grid, where n, m, y and j mean other things.",
     "The Keep and Tasks side panel is reached with Ctrl+Alt+. or , on Windows, Cmd+Option+. or , on Mac, and Alt+Shift+. or , on a Chromebook."
   ],
   "sources": [
-    "https://support.google.com/calendar/answer/37034"
+    "https://support.google.com/calendar/answer/37034",
+    "https://support.google.com/calendar/answer/6101541"
   ],
-  "lastVerified": "2026-11-18"
+  "lastVerified": "2026-12-13"
 }

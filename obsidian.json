@@ -1,0 +1,186 @@
+{
+  "app": "obsidian",
+  "name": "Obsidian",
+  "kind": "desktop",
+  "processNames": ["Obsidian", "obsidian"],
+  "shortcuts": {
+    "command_palette": "mod+p",
+    "quick_switcher": "mod+o",
+    "new_note": "mod+n",
+    "rename_note": "F2",
+    "search_vault": "mod+shift+f",
+    "toggle_reading_view": "mod+e",
+    "new_tab": "mod+t",
+    "reopen_closed_tab": "mod+shift+t",
+    "next_tab": "ctrl+Tab",
+    "previous_tab": "ctrl+shift+Tab",
+    "go_to_first_tab": "mod+1",
+    "go_to_second_tab": "mod+2",
+    "go_to_third_tab": "mod+3",
+    "go_to_last_tab": "mod+9",
+    "quick_switcher_open_in_new_tab": "mod+Return",
+    "quick_switcher_create_exact_name": "shift+Return",
+    "copy": "mod+c",
+    "cut": "mod+x",
+    "paste": "mod+v",
+    "paste_without_formatting": "mod+shift+v",
+    "undo": "mod+z",
+    "redo": {
+      "default": "ctrl+y",
+      "darwin": "cmd+shift+z"
+    },
+    "select_all": "mod+a",
+    "simplify_selection": "Escape",
+    "bold": {
+      "darwin": "cmd+b"
+    },
+    "italic": {
+      "darwin": "cmd+i"
+    },
+    "delete_current_line": "mod+shift+k",
+    "delete_previous_word": {
+      "default": "ctrl+Backspace",
+      "darwin": "alt+Backspace"
+    },
+    "delete_next_word": {
+      "default": "ctrl+Delete",
+      "darwin": "alt+Delete"
+    },
+    "delete_to_line_start": {
+      "default": "",
+      "darwin": "cmd+Backspace"
+    },
+    "delete_to_line_end": {
+      "default": "",
+      "darwin": "cmd+Delete"
+    },
+    "previous_word": {
+      "default": "ctrl+Left",
+      "darwin": "alt+Left"
+    },
+    "next_word": {
+      "default": "ctrl+Right",
+      "darwin": "alt+Right"
+    },
+    "line_start": {
+      "default": "Home",
+      "darwin": "cmd+Left"
+    },
+    "line_end": {
+      "default": "End",
+      "darwin": "cmd+Right"
+    },
+    "note_start": {
+      "default": "ctrl+Home",
+      "darwin": "cmd+Up"
+    },
+    "note_end": {
+      "default": "ctrl+End",
+      "darwin": "cmd+Down"
+    },
+    "page_up": {
+      "default": "PageUp",
+      "darwin": ""
+    },
+    "page_down": {
+      "default": "PageDown",
+      "darwin": ""
+    },
+    "select_to_previous_word": {
+      "default": "ctrl+shift+Left",
+      "darwin": "alt+shift+Left"
+    },
+    "select_to_next_word": {
+      "default": "ctrl+shift+Right",
+      "darwin": "alt+shift+Right"
+    },
+    "select_to_line_start": {
+      "default": "shift+Home",
+      "darwin": "cmd+shift+Left"
+    },
+    "select_to_line_end": {
+      "default": "shift+End",
+      "darwin": "cmd+shift+Right"
+    },
+    "select_to_note_start": {
+      "default": "ctrl+shift+Home",
+      "darwin": "cmd+shift+Up"
+    },
+    "select_to_note_end": {
+      "default": "ctrl+shift+End",
+      "darwin": "cmd+shift+Down"
+    },
+    "select_page_up": {
+      "default": "shift+PageUp",
+      "darwin": "ctrl+shift+Up"
+    },
+    "select_page_down": {
+      "default": "shift+PageDown",
+      "darwin": "ctrl+shift+Down"
+    }
+  },
+  "essentials": ["command_palette", "quick_switcher", "new_note", "search_vault", "toggle_reading_view", "new_tab", "reopen_closed_tab", "rename_note"],
+  "workflows": {
+    "open_note": {
+      "name": "open a note by name",
+      "steps": [
+        { "type": "pressKey", "key": "mod+o", "note": "quick switcher" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "note name" },
+        { "type": "pressKey", "key": "Return", "note": "opens the top match; with no match it creates a note of that name" }
+      ]
+    },
+    "run_command": {
+      "name": "run a command from the command palette",
+      "steps": [
+        { "type": "pressKey", "key": "mod+p" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "command name" },
+        { "type": "pressKey", "key": "Return" }
+      ]
+    },
+    "search_vault": {
+      "name": "search every note in the vault",
+      "steps": [
+        { "type": "pressKey", "key": "mod+shift+f", "note": "searches for the selected text if any" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "query" },
+        { "type": "pressKey", "key": "Return" }
+      ]
+    },
+    "create_note": {
+      "name": "create a new note",
+      "steps": [
+        { "type": "pressKey", "key": "mod+n" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "note title" },
+        { "type": "pressKey", "key": "Return", "note": "moves the cursor into the note body" },
+        { "type": "typeAtFocus", "field": "note text" }
+      ]
+    }
+  },
+  "tips": [
+    "Command hotkeys can be reassigned in Settings > Hotkeys, so a vault may use different keys; the command palette lists each command's current hotkey beside its name.",
+    "The editing and cursor keys come from the operating system and the editor and cannot be changed in Settings > Hotkeys.",
+    "Live Preview is the default editing mode and hides Markdown except near the cursor; mod+e toggles Reading view. Switching Live Preview and Source mode has no default key.",
+    "With nothing selected, copy and cut act on the whole current paragraph.",
+    "In the quick switcher, Return creates a new note when no existing note matches; shift+Return creates a note with the exact typed name even when similar ones exist.",
+    "To swap back to the previous note, open the quick switcher with an empty query, press Down once and then Return.",
+    "Holding mod while clicking a link opens it in a new tab (mod+shift in Source mode); mod+alt opens it in a new tab group and mod+alt+shift in a new window.",
+    "mod+2 through mod+8 jump to the tab in that position; mod+9 goes to the last tab.",
+    "Deleting a note has no default key; it is in the note's More options menu or the Delete current file command.",
+    "Hotkeys are shown as on a US layout but follow the physical keys pressed."
+  ],
+  "sources": [
+    "https://obsidian.md/help/editing-shortcuts",
+    "https://obsidian.md/help/User+interface/Hotkeys",
+    "https://obsidian.md/help/edit-and-read",
+    "https://obsidian.md/help/plugins/command-palette",
+    "https://obsidian.md/help/Plugins/Quick+switcher",
+    "https://obsidian.md/help/plugins/search",
+    "https://obsidian.md/help/tabs",
+    "https://obsidian.md/help/manage-notes",
+    "https://obsidian.md/help/settings"
+  ],
+  "lastVerified": "2026-12-13"
+}

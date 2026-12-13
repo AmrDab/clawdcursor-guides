@@ -141,6 +141,9 @@ node --test scripts/*.test.mjs
 # Refresh the README guide table after adding or changing a guide
 node scripts/readme-table.mjs
 
+# See which guides are thin, stale or missing (docs/RESEARCH.md has the research workflow)
+node scripts/coverage-report.mjs
+
 # Rebuild the index locally (mostly for maintainers; CI does this nightly)
 GITHUB_TOKEN=... node scripts/aggregate-index.mjs
 ```

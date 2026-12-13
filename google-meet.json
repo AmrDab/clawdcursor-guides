@@ -1,0 +1,77 @@
+{
+  "app": "google-meet",
+  "name": "Google Meet",
+  "kind": "web",
+  "domainHints": ["meet.google.com"],
+  "shortcuts": {
+    "toggle_microphone": "mod+d",
+    "toggle_camera": "mod+e",
+    "toggle_captions": "c",
+    "toggle_captions_alternate": "shift+c",
+    "open_picture_in_picture": "shift+m",
+    "start_presenting": { "default": "ctrl+alt+t", "darwin": "ctrl+cmd+t" },
+    "increase_participant_tiles": { "default": "ctrl+alt+k", "darwin": "ctrl+cmd+k" },
+    "decrease_participant_tiles": { "default": "ctrl+alt+j", "darwin": "ctrl+cmd+j" },
+    "toggle_chat_panel": { "default": "ctrl+alt+c", "darwin": "ctrl+cmd+c" },
+    "toggle_participants_panel": { "default": "ctrl+alt+p", "darwin": "ctrl+cmd+p" },
+    "toggle_raised_hand": { "default": "ctrl+alt+h", "darwin": "ctrl+cmd+h" },
+    "toggle_own_video_minimized": { "default": "ctrl+alt+m", "darwin": "ctrl+cmd+m" },
+    "push_to_talk_hold": "Space",
+    "announce_current_speaker": { "default": "ctrl+alt+s", "darwin": "ctrl+cmd+s" },
+    "announce_room_information": { "default": "ctrl+alt+i", "darwin": "ctrl+cmd+i" },
+    "announce_recent_reactions": { "default": "ctrl+alt+x", "darwin": "ctrl+cmd+x" },
+    "change_reaction_announcements": "shift+r",
+    "show_shortcut_list": "shift+/",
+    "show_shortcut_list_alternate": { "default": "ctrl+/", "darwin": "ctrl+cmd+/" },
+    "close_panel_or_dialog": "Escape",
+    "leave_call_by_closing_tab": "mod+w",
+    "leave_call_back_to_landing_page": { "default": "alt+Left", "darwin": "cmd+[" }
+  },
+  "consequential": ["toggle_microphone", "toggle_camera", "start_presenting", "push_to_talk_hold", "leave_call_by_closing_tab", "leave_call_back_to_landing_page"],
+  "essentials": ["toggle_microphone", "toggle_camera", "toggle_chat_panel", "toggle_participants_panel", "toggle_raised_hand", "toggle_captions", "start_presenting", "show_shortcut_list"],
+  "workflows": {
+    "send_chat_message": {
+      "name": "send a message in the meeting chat",
+      "steps": [
+        { "type": "pressKey", "key": "ctrl+alt+c", "note": "Ctrl+Cmd+c on a Mac; opens the chat panel" },
+        { "type": "wait", "ms": 500 },
+        { "type": "verify", "name": "chat_input_focused" },
+        { "type": "typeAtFocus", "field": "message" },
+        { "type": "pressKey", "key": "Return", "note": "sends the message to everyone in the call" }
+      ]
+    },
+    "mute_and_raise_hand": {
+      "name": "mute yourself and raise your hand",
+      "steps": [
+        { "type": "pressKey", "key": "mod+d" },
+        { "type": "verify", "name": "microphone_off" },
+        { "type": "pressKey", "key": "ctrl+alt+h", "note": "Ctrl+Cmd+h on a Mac" },
+        { "type": "verify", "name": "hand_raised" }
+      ]
+    },
+    "join_from_preview": {
+      "name": "join a meeting from the preview screen",
+      "steps": [
+        { "type": "verify", "name": "preview_screen_shown" },
+        { "type": "pressKey", "key": "Tab", "note": "repeat until the Join now button has focus" },
+        { "type": "verify", "name": "join_button_focused" },
+        { "type": "pressKey", "key": "Return" }
+      ]
+    }
+  },
+  "tips": [
+    "Meeting shortcuts work in a call; press Shift+? there to see the full list.",
+    "Every Ctrl+Alt shortcut is Ctrl+Cmd on a Mac. Mic and camera are Ctrl+d and Ctrl+e on Windows, Cmd+d and Cmd+e on a Mac.",
+    "Push to talk (hold Space while muted) works only after it is turned on in Meet settings.",
+    "On Windows with a non-US keyboard layout, Ctrl+Alt shortcuts can act like AltGr; switching to the US English layout makes them work.",
+    "The announce shortcuts (speaker, room, reactions) produce screen reader output only and change nothing on screen.",
+    "Meet has no dedicated leave key: closing the tab (mod+w) or going back (Alt+Left, Cmd+[ on a Mac) leaves the call.",
+    "Escape closes an open side panel or dialog. Some screen readers must switch to focus mode for the shortcuts to reach Meet."
+  ],
+  "sources": [
+    "https://support.google.com/a/users/answer/9896256",
+    "https://support.google.com/meet/answer/9298571",
+    "https://support.google.com/meet/answer/15738543"
+  ],
+  "lastVerified": "2026-12-13"
+}

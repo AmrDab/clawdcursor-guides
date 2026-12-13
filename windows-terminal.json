@@ -1,0 +1,134 @@
+{
+  "app": "windows-terminal",
+  "name": "Windows Terminal",
+  "kind": "desktop",
+  "os": ["win32"],
+  "processNames": ["WindowsTerminal"],
+  "shortcuts": {
+    "command_palette": "ctrl+shift+p",
+    "new_tab": "ctrl+shift+t",
+    "new_tab_profile_1": "ctrl+shift+1",
+    "new_tab_profile_2": "ctrl+shift+2",
+    "new_tab_profile_3": "ctrl+shift+3",
+    "new_tab_profile_4": "ctrl+shift+4",
+    "new_tab_profile_5": "ctrl+shift+5",
+    "new_tab_profile_6": "ctrl+shift+6",
+    "new_tab_profile_7": "ctrl+shift+7",
+    "new_tab_profile_8": "ctrl+shift+8",
+    "new_tab_profile_9": "ctrl+shift+9",
+    "open_new_tab_dropdown": "ctrl+shift+Space",
+    "duplicate_tab": "ctrl+shift+d",
+    "next_tab": "ctrl+Tab",
+    "previous_tab": "ctrl+shift+Tab",
+    "switch_to_tab_1": "ctrl+alt+1",
+    "switch_to_tab_2": "ctrl+alt+2",
+    "switch_to_tab_3": "ctrl+alt+3",
+    "switch_to_tab_4": "ctrl+alt+4",
+    "switch_to_tab_5": "ctrl+alt+5",
+    "switch_to_tab_6": "ctrl+alt+6",
+    "switch_to_tab_7": "ctrl+alt+7",
+    "switch_to_tab_8": "ctrl+alt+8",
+    "new_window": "ctrl+shift+n",
+    "close_window": "alt+F4",
+    "split_pane_auto": "alt+shift+d",
+    "split_pane_down": "alt+shift+-",
+    "split_pane_right": "alt+shift+Plus",
+    "close_pane": "ctrl+shift+w",
+    "focus_pane_left": "alt+Left",
+    "focus_pane_right": "alt+Right",
+    "focus_pane_up": "alt+Up",
+    "focus_pane_down": "alt+Down",
+    "focus_previous_pane": "ctrl+alt+Left",
+    "resize_pane_left": "alt+shift+Left",
+    "resize_pane_right": "alt+shift+Right",
+    "resize_pane_up": "alt+shift+Up",
+    "resize_pane_down": "alt+shift+Down",
+    "copy": "ctrl+shift+c",
+    "copy_selection_with_ctrl_c": "ctrl+c",
+    "paste": "ctrl+shift+v",
+    "paste_with_ctrl_v": "ctrl+v",
+    "select_all": "ctrl+shift+a",
+    "toggle_mark_mode": "ctrl+shift+m",
+    "extend_selection_word_left": "ctrl+shift+Left",
+    "extend_selection_word_right": "ctrl+shift+Right",
+    "extend_selection_to_line_start": "shift+Home",
+    "extend_selection_to_line_end": "shift+End",
+    "extend_selection_to_buffer_start": "ctrl+shift+Home",
+    "extend_selection_to_buffer_end": "ctrl+shift+End",
+    "clear_selection": "Escape",
+    "find": "ctrl+shift+f",
+    "scroll_up_line": "ctrl+shift+Up",
+    "scroll_down_line": "ctrl+shift+Down",
+    "scroll_up_page": "ctrl+shift+PageUp",
+    "scroll_down_page": "ctrl+shift+PageDown",
+    "scroll_to_top": "ctrl+shift+Home",
+    "scroll_to_bottom": "ctrl+shift+End",
+    "increase_font_size": "ctrl+Plus",
+    "decrease_font_size": "ctrl+-",
+    "reset_font_size": "ctrl+0",
+    "open_settings": "ctrl+,",
+    "open_settings_json": "ctrl+shift+,",
+    "open_default_settings_json": "ctrl+alt+,",
+    "open_system_menu": "alt+Space",
+    "toggle_fullscreen": "F11",
+    "toggle_fullscreen_alt": "alt+Return"
+  },
+  "consequential": ["close_window", "close_pane"],
+  "essentials": ["command_palette", "new_tab", "next_tab", "split_pane_auto", "close_pane", "copy", "paste", "find"],
+  "workflows": {
+    "run_command_in_new_tab": {
+      "name": "open a new tab and run a command",
+      "steps": [
+        { "type": "pressKey", "key": "ctrl+shift+t", "note": "new tab with the default profile" },
+        { "type": "wait", "ms": 800 },
+        { "type": "typeAtFocus", "field": "command line" },
+        { "type": "pressKey", "key": "Return" }
+      ]
+    },
+    "split_and_switch_pane": {
+      "name": "split the current pane and move between panes",
+      "steps": [
+        { "type": "pressKey", "key": "alt+shift+d", "note": "duplicates the current profile into a new pane" },
+        { "type": "wait", "ms": 600 },
+        { "type": "verify", "name": "new_pane_focused" },
+        { "type": "pressKey", "key": "alt+Left", "note": "focus the pane to the left; use the other arrows as needed" }
+      ]
+    },
+    "find_in_output": {
+      "name": "search the scrollback",
+      "steps": [
+        { "type": "pressKey", "key": "ctrl+shift+f" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "search text" },
+        { "type": "verify", "name": "match_highlighted" }
+      ]
+    },
+    "run_palette_action": {
+      "name": "run any action from the command palette",
+      "steps": [
+        { "type": "pressKey", "key": "ctrl+shift+p" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "action name, such as rename tab or close other tabs" },
+        { "type": "pressKey", "key": "Return" }
+      ]
+    }
+  },
+  "tips": [
+    "ctrl+c copies only while text is selected; with nothing selected it reaches the shell as an interrupt. Likewise Return copies a selection, and otherwise goes to the shell.",
+    "Every action is listed in the command palette (ctrl+shift+p), including ones with no default key such as rename tab, close other tabs, focus mode, clear buffer and quake mode.",
+    "In the command palette, deleting the leading > switches it to command line mode, where a wt command line can be typed.",
+    "Mark mode (ctrl+shift+m) puts a selection cursor in the output: arrows move it, ctrl+Left/Right jump by word, Home/End go to line ends, Return copies, Escape clears.",
+    "While text is selected, shift with an arrow, Home, End or PageUp/PageDown extends it; most other keys clear the selection and are passed to the shell.",
+    "The three split keys open a pane with the current profile: alt+shift+Plus to the right, alt+shift+- below, alt+shift+d picks the direction itself.",
+    "ctrl+shift+1 to 9 open a new tab with the profile at that position in the new-tab dropdown; ctrl+alt+1 to 8 jump to the tab at that position.",
+    "Key bindings live in the actions list of settings.json and can be changed or unbound, so a machine may differ from the defaults; unbinding ctrl+v passes it to the program running in the tab.",
+    "With the mouse, right-click copies a selection or pastes when nothing is selected; alt+drag makes a block selection; double-click selects a word, triple-click a line.",
+    "Windows reserves most Win+key combinations, so Windows Terminal may never receive them."
+  ],
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows/terminal/customize-settings/actions",
+    "https://learn.microsoft.com/en-us/windows/terminal/command-palette",
+    "https://learn.microsoft.com/en-us/windows/terminal/selection"
+  ],
+  "lastVerified": "2026-12-13"
+}

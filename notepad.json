@@ -1,0 +1,85 @@
+{
+  "app": "notepad",
+  "name": "Notepad",
+  "kind": "desktop",
+  "os": ["win32"],
+  "processNames": ["Notepad"],
+  "shortcuts": {
+    "new_document": "ctrl+n",
+    "save": "ctrl+s",
+    "print": "ctrl+p",
+    "find": "ctrl+f",
+    "undo": "ctrl+z",
+    "redo": "ctrl+y",
+    "cut": "ctrl+x",
+    "copy": "ctrl+c",
+    "paste": "ctrl+v",
+    "select_all": "ctrl+a",
+    "move_to_previous_word": "ctrl+Left",
+    "move_to_next_word": "ctrl+Right",
+    "move_to_document_start": "ctrl+Home",
+    "move_to_document_end": "ctrl+End",
+    "select_character_left": "shift+Left",
+    "select_character_right": "shift+Right",
+    "select_word_left": "ctrl+shift+Left",
+    "select_word_right": "ctrl+shift+Right",
+    "delete_word_left": "ctrl+Backspace",
+    "show_spelling_suggestions": "shift+F10",
+    "activate_menu_bar": "F10",
+    "close_window": "alt+F4"
+  },
+  "consequential": ["close_window"],
+  "essentials": ["save", "find", "undo", "select_all", "copy", "paste", "new_document", "show_spelling_suggestions"],
+  "workflows": {
+    "type_and_save": {
+      "name": "type text and save the file",
+      "steps": [
+        { "type": "typeAtFocus", "field": "document text" },
+        { "type": "pressKey", "key": "ctrl+s" },
+        { "type": "wait", "ms": 800 },
+        { "type": "verify", "name": "file_saved_or_save_dialog_open" }
+      ]
+    },
+    "find_text": {
+      "name": "find text in the document",
+      "steps": [
+        { "type": "pressKey", "key": "ctrl+f" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "search text" },
+        { "type": "verify", "name": "match_highlighted" }
+      ]
+    },
+    "fix_misspelling": {
+      "name": "fix a misspelled word",
+      "steps": [
+        { "type": "verify", "name": "cursor_on_red_underlined_word" },
+        { "type": "pressKey", "key": "shift+F10", "note": "opens the spelling suggestions" },
+        { "type": "wait", "ms": 300 },
+        { "type": "verify", "name": "suggestion_menu_open", "note": "picking a suggestion replaces the word at once" }
+      ]
+    }
+  },
+  "tips": [
+    "Microsoft publishes no full shortcut list for Notepad; the keys here are those its Windows support pages give for text editing and most apps, plus shift+F10 for spelling suggestions from a Notepad announcement.",
+    "Notepad opens several files as tabs in one window, and a tab can be dragged out into its own window; a setting chooses whether files open in a new tab or a new window.",
+    "Notepad restores the open tabs and their unsaved text when it reopens, but files on disk change only when saved; closing a tab with unsaved edits asks to save or discard. A setting turns restoring off.",
+    "Misspelled words get a red underline; spell check is on for some file types and off for log and code files, and can be changed in settings or for one file from the right-click menu.",
+    "Newer versions add a formatting toolbar (bold, italic, links, lists, headings, tables) with Markdown support; View or a status bar button switches between formatted view and Markdown syntax.",
+    "Formatting can be cleared from the formatting toolbar or the Edit menu, and turned off entirely in settings to keep files as plain text.",
+    "The menu bar shows each command's shortcut beside it; alt plus the underlined letter, or F10, reaches the menus from the keyboard.",
+    "A file whose first line is .LOG gets the current date and time added at its end each time it is opened.",
+    "Print headers and footers come from Page Setup in the File menu (default: file name on top, page number below) and reset for each print."
+  ],
+  "sources": [
+    "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+    "https://support.microsoft.com/windows/588e0b72-0fff-6d3f-aeee-6e5116097942",
+    "https://support.microsoft.com/en-us/windows/using-your-keyboard-18b2efc1-9e32-ba5a-0896-676f9f3b994f",
+    "https://support.microsoft.com/en-US/Windows/Apps/help-in-notepad",
+    "https://blogs.windows.com/windows-insider/2023/01/19/tabs-in-notepad-begins-rolling-out-to-windows-insiders/",
+    "https://blogs.windows.com/windows-insider/2023/08/31/new-updates-for-snipping-tool-and-notepad-for-windows-insiders/",
+    "https://blogs.windows.com/windows-insider/2024/03/21/spellcheck-in-notepad-begins-rolling-out-to-windows-insiders/",
+    "https://blogs.windows.com/windows-insider/2025/05/30/text-formatting-in-notepad-begin-rolling-out-to-windows-insiders/",
+    "https://blogs.windows.com/windows-insider/2025/11/21/notepad-update-begins-rolling-out-to-windows-insiders/"
+  ],
+  "lastVerified": "2026-12-13"
+}

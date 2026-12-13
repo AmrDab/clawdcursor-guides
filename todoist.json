@@ -1,0 +1,177 @@
+{
+  "app": "todoist",
+  "name": "Todoist",
+  "kind": "web",
+  "domainHints": ["app.todoist.com", "todoist.com"],
+  "processNames": ["Todoist"],
+  "shortcuts": {
+    "quick_add_task": "q",
+    "create_project": "alt+p",
+    "search": "/",
+    "quick_find": "mod+k",
+    "dismiss": "Escape",
+    "undo": "mod+z",
+    "toggle_sidebar": "m",
+    "show_keyboard_shortcuts": "?",
+    "print_view": "mod+p",
+    "zoom_in": "mod+=",
+    "zoom_out": "mod+-",
+    "reset_zoom": "mod+0",
+    "collapse_or_expand_all": "mod+alt+0",
+    "go_to_home": "h",
+    "go_to_inbox": "g i",
+    "go_to_today": "g t",
+    "go_to_upcoming": "g u",
+    "go_to_labels": "g l",
+    "go_to_project": "g p",
+    "go_to_section": "g /",
+    "go_to_reporting": "g a",
+    "go_to_filters_and_labels": "g v",
+    "open_settings": "o s",
+    "open_theme": "o t",
+    "open_productivity": "o p",
+    "open_help": "o h",
+    "open_notifications": "o n",
+    "open_profile_menu": "o u",
+    "previous_view": {
+      "default": "alt+Left",
+      "darwin": "cmd+["
+    },
+    "most_recent_view": {
+      "default": "alt+Right",
+      "darwin": "cmd+]"
+    },
+    "focus_next_task": "j",
+    "focus_previous_task": "k",
+    "open_task_in_its_project": "shift+g",
+    "add_task_at_bottom": "a",
+    "add_task_at_top": "shift+a",
+    "save_task_and_add_below": "Return",
+    "save_changes_and_add_below": "shift+Return",
+    "save_task_and_add_above": "ctrl+Return",
+    "complete_task": "e",
+    "open_task_view": "Return",
+    "edit_task": "mod+e",
+    "save_task_edits": "mod+Return",
+    "set_due_date": "t",
+    "remove_due_date": "shift+t",
+    "set_priority_1": "1",
+    "set_priority_2": "2",
+    "set_priority_3": "3",
+    "set_priority_4": "4",
+    "change_priority": "y",
+    "comment_on_task": "c",
+    "add_label_to_task": "l",
+    "assign_task": "shift+r",
+    "move_task": "v",
+    "more_task_actions": ".",
+    "select_focused_task": "x",
+    "focus_selection_toolbar": ",",
+    "delete_selected_tasks": {
+      "default": "shift+Delete",
+      "darwin": "cmd+Backspace"
+    },
+    "copy_task_link": "mod+shift+c",
+    "edit_task_above": "mod+Up",
+    "edit_task_below": "mod+Down",
+    "sort_by_date": "d",
+    "sort_by_priority": "p",
+    "sort_by_name": "n",
+    "sort_by_assignee": "r",
+    "indent_task": "ctrl+]",
+    "outdent_task": "ctrl+[",
+    "toggle_subtasks": "shift+e",
+    "switch_layout": "shift+v",
+    "add_section": "s",
+    "share_project": "shift+s",
+    "more_project_actions": "w",
+    "toggle_insights": "i",
+    "scroll_to_top": {
+      "default": "ctrl+Home",
+      "darwin": "cmd+Up"
+    },
+    "scroll_to_bottom": {
+      "default": "ctrl+End",
+      "darwin": "cmd+Down"
+    },
+    "upcoming_go_to_today": "shift+alt+y",
+    "next_week": "shift+Right",
+    "previous_week": "shift+Left",
+    "pick_up_item_to_move": "shift+Space",
+    "drop_moved_item": "Space",
+    "move_item_to_sidebar_and_back": "F6",
+    "global_quick_add": {
+      "default": "ctrl+Space",
+      "darwin": "alt+Space",
+      "linux": ""
+    },
+    "global_show_or_hide_todoist": {
+      "darwin": "ctrl+cmd+t",
+      "linux": ""
+    },
+    "open_view_in_new_window": "mod+shift+n",
+    "open_home_in_new_window": "mod+alt+shift+n",
+    "float_window_on_top": {
+      "default": "ctrl+F11",
+      "darwin": "cmd+shift+f"
+    }
+  },
+  "consequential": [
+    "complete_task",
+    "delete_selected_tasks"
+  ],
+  "essentials": ["quick_add_task", "quick_find", "go_to_today", "go_to_inbox", "complete_task", "set_due_date", "edit_task", "show_keyboard_shortcuts"],
+  "workflows": {
+    "add_task": {
+      "name": "add a task with Quick Add",
+      "steps": [
+        { "type": "pressKey", "key": "q" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "task name", "note": "inline: p1-p4 priority, # project, / section, % label, + assignee, ! reminder, a date in plain words" },
+        { "type": "pressKey", "key": "Return" },
+        { "type": "pressKey", "key": "Escape", "note": "closes Quick Add" }
+      ]
+    },
+    "open_today": {
+      "name": "open the Today view",
+      "steps": [
+        { "type": "pressKey", "key": "g t" },
+        { "type": "verify", "name": "today_view_shown" }
+      ]
+    },
+    "find_anything": {
+      "name": "find a task, project or view",
+      "steps": [
+        { "type": "pressKey", "key": "mod+k", "note": "Quick Find" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "query" },
+        { "type": "pressKey", "key": "Return" }
+      ]
+    },
+    "reschedule_focused_task": {
+      "name": "change the date of the focused task",
+      "steps": [
+        { "type": "verify", "name": "task_has_keyboard_focus", "note": "j and k move focus between tasks" },
+        { "type": "pressKey", "key": "t" },
+        { "type": "wait", "ms": 200 },
+        { "type": "typeAtFocus", "field": "date in plain words, such as next monday" },
+        { "type": "pressKey", "key": "Return" }
+      ]
+    }
+  },
+  "tips": [
+    "Single-key task actions (e, t, y, c, l, v, x and the number keys) act on the task that has keyboard focus in a project, filter or label view; j and k move that focus.",
+    "Undo works only while the Undo notice is still on screen, including after a task was moved by dragging.",
+    "Global quick add and show or hide work only in the desktop app while it is minimized, and not on Linux; the Windows show or hide key uses the Windows key.",
+    "Typing in Quick Add parses p1 to p4 as priority, # as project, / as section, % or @ as label, + as assignee and ! as reminder.",
+    "In Upcoming and calendar layouts, shift+Left and shift+Right change the week; t also jumps back to today in those views.",
+    "Indent keys need dedicated [ and ] keys and work only in list layout. Some keys may be missing on layouts other than QWERTY and QWERTZ.",
+    "The multi-window and float-on-top keys exist only in the desktop app.",
+    "f also opens search, like /. shift+click on a recurring task's checkbox completes it for good instead of moving it to the next date.",
+    "Calendar layout needs a Pro or Business plan."
+  ],
+  "sources": [
+    "https://www.todoist.com/help/todoist/features/use-keyboard-shortcuts-in-todoist-Wyovn2"
+  ],
+  "lastVerified": "2026-12-13"
+}

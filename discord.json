@@ -3,48 +3,67 @@
   "name": "Discord",
   "kind": "desktop",
   "os": [
-    "win32"
+    "win32",
+    "darwin"
   ],
   "processNames": [
     "Discord"
   ],
   "shortcuts": {
-    "show_hotkeys_list": "ctrl+/",
-    "find_or_start_direct_message": "ctrl+k",
-    "previous_server": "ctrl+alt+Up",
-    "next_server": "ctrl+alt+Down",
+    "show_hotkeys_list": { "win32": "ctrl+/" },
+    "find_or_start_direct_message": "mod+k",
+    "previous_server": "mod+alt+Up",
+    "next_server": "mod+alt+Down",
     "previous_channel": "alt+Up",
     "next_channel": "alt+Down",
     "previous_unread_channel": "alt+shift+Up",
     "next_unread_channel": "alt+shift+Down",
-    "previous_unread_channel_with_mentions": "ctrl+shift+alt+Up",
-    "next_unread_channel_with_mentions": "ctrl+shift+alt+Down",
-    "mark_channel_as_read": "Escape",
-    "mark_server_as_read": "shift+Escape",
-    "return_to_active_audio_channel": "ctrl+alt+a",
-    "return_to_connected_audio_channel": "alt+Left",
-    "toggle_pins_popout": "ctrl+p",
-    "toggle_mentions_popout": "ctrl+i",
-    "toggle_channel_member_list": "ctrl+u",
-    "toggle_emoji_picker": "ctrl+e",
-    "scroll_chat_up": "PageUp",
-    "scroll_chat_down": "PageDown",
+    "previous_unread_channel_with_mentions": "mod+shift+alt+Up",
+    "next_unread_channel_with_mentions": "mod+shift+alt+Down",
+    "switch_between_last_server_and_dms": "mod+alt+Right",
+    "mark_channel_as_read": { "win32": "Escape" },
+    "mark_server_as_read": { "win32": "shift+Escape" },
+    "return_to_active_audio_channel": { "win32": "ctrl+alt+a" },
+    "return_to_connected_audio_channel": { "win32": "alt+Left" },
+    "go_to_current_call": "mod+shift+alt+v",
+    "toggle_pins_popout": { "win32": "ctrl+p" },
+    "toggle_mentions_popout": { "win32": "ctrl+i" },
+    "toggle_channel_member_list": { "win32": "ctrl+u" },
+    "toggle_emoji_picker": { "win32": "ctrl+e" },
+    "scroll_chat_up": { "win32": "PageUp" },
+    "scroll_chat_down": { "win32": "PageDown" },
     "jump_to_oldest_unread_message": "shift+PageUp",
-    "focus_text_area": "Tab",
-    "upload_file": "ctrl+shift+u",
-    "create_or_join_server": "ctrl+shift+n",
-    "create_private_group": "ctrl+shift+t",
-    "start_call_in_dm_or_group": "ctrl+[",
-    "answer_incoming_call": "ctrl+Return",
+    "focus_text_area": { "win32": "Tab" },
+    "focus_next_section": "F6",
+    "focus_previous_section": "shift+F6",
+    "upload_file": { "win32": "ctrl+shift+u" },
+    "create_or_join_server": { "win32": "ctrl+shift+n" },
+    "create_private_group": { "win32": "ctrl+shift+t" },
+    "start_call_in_dm_or_group": { "win32": "ctrl+[" },
+    "answer_incoming_call": "mod+Return",
     "decline_incoming_call": "Escape",
-    "toggle_mute": "ctrl+shift+m",
-    "toggle_deafen": "ctrl+shift+d",
-    "get_help": "ctrl+shift+h"
+    "toggle_mute": "mod+shift+m",
+    "toggle_deafen": "mod+shift+d",
+    "get_help": { "win32": "ctrl+shift+h" },
+    "message_edit": "e",
+    "message_reply": "r",
+    "message_quote": "q",
+    "message_forward": "f",
+    "message_pin": "p",
+    "message_add_reaction": "Plus",
+    "message_delete": "Backspace",
+    "message_copy_text": "mod+c",
+    "message_mark_unread": "alt+Return",
+    "message_return_focus_to_text_box": "Escape",
+    "pick_up_item_to_move": "mod+d"
   },
   "consequential": [
     "start_call_in_dm_or_group",
     "answer_incoming_call",
-    "mark_server_as_read"
+    "decline_incoming_call",
+    "mark_server_as_read",
+    "message_delete",
+    "message_pin"
   ],
   "essentials": ["find_or_start_direct_message", "next_channel", "previous_channel", "next_unread_channel", "next_server", "focus_text_area", "upload_file", "toggle_mentions_popout"],
   "workflows": {
@@ -53,7 +72,7 @@
       "steps": [
         {
           "type": "pressKey",
-          "key": "ctrl+k"
+          "key": "mod+k"
         },
         {
           "type": "wait",
@@ -68,16 +87,43 @@
           "key": "Return"
         }
       ]
+    },
+    "join_voice_channel_by_name": {
+      "name": "find and join a voice channel by name",
+      "steps": [
+        { "type": "pressKey", "key": "mod+k", "note": "opens the quick switcher" },
+        { "type": "wait", "ms": 300 },
+        { "type": "typeAtFocus", "field": "! followed by the voice channel name", "note": "the ! prefix limits results to voice channels" },
+        { "type": "verify", "name": "intended_voice_channel_highlighted" },
+        { "type": "pressKey", "key": "Return", "note": "joins the highlighted voice channel" }
+      ]
+    },
+    "go_to_next_unread_channel": {
+      "name": "move to the next channel with unread messages",
+      "steps": [
+        { "type": "pressKey", "key": "alt+shift+Down" },
+        { "type": "wait", "ms": 300 },
+        { "type": "verify", "name": "unread_channel_open" }
+      ]
     }
   },
   "tips": [
-    "ctrl+/ shows the full hotkey list inside Discord.",
-    "Escape marks the current channel as read; while a call is ringing it declines the call instead.",
-    "The vendor publishes these keys for Windows. Its macOS hotkey page is an image only, so the Mac keys are not listed here.",
-    "The vendor page lists two different keys for returning to the previous text channel, so that action is left out."
+    "ctrl+/ shows the full hotkey list inside Discord on Windows. Keybinds can also be viewed and added in User Settings > Keybinds.",
+    "Escape marks the current channel as read; while a call is ringing it declines the call, and with a message focused it returns focus to the text box.",
+    "The single-key message actions (e, r, q, f, p, Plus, Backspace) work only after a message is highlighted with the keyboard, not while typing.",
+    "In the quick switcher, a prefix narrows results: * for servers, @ for people, # for text channels and ! for voice channels.",
+    "Tab enters keyboard navigation mode; arrow keys then move through lists and Return or Space activates the focused item.",
+    "F6 and shift+F6 move between the server list, channel list, chat and member list; on a Mac keyboard hold the Globe key with F6.",
+    "To move a server or channel, highlight it, press mod+d, move it with the arrow keys and press Return; dropping a server on another makes a folder.",
+    "Keys marked for Windows only come from Discord's Windows hotkey list; their macOS keys were not confirmed on a readable vendor page.",
+    "Discord's pages disagree on the key that starts a call in a DM: ctrl+[ on the hotkey list, ctrl+' on its keyboard navigation post. Returning to the previous text channel is left out for the same reason.",
+    "There is no built-in key to leave a voice call; one can be set up in User Settings > Keybinds."
   ],
   "sources": [
-    "https://support.discord.com/hc/en-us/articles/225977308--Windows-Discord-Hotkeys"
+    "https://support.discord.com/hc/en-us/articles/225977308--Windows-Discord-Hotkeys",
+    "https://support.discord.com/hc/en-us/articles/1500000056121-Keyboard-Navigation-FAQ",
+    "https://support.discord.com/hc/en-us/articles/115000070311-Quick-Switcher",
+    "https://discord.com/blog/how-to-navigate-discord-using-only-your-keyboard"
   ],
-  "lastVerified": "2026-11-18"
+  "lastVerified": "2026-12-13"
 }
