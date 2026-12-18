@@ -22,12 +22,12 @@
   "consequential": [
     "close_window"
   ],
-  "essentials": ["undo", "select_all", "cancel"],
+  "essentials": ["undo", "redo", "select_all"],
   "workflows": {
     "draw_freehand": "Pick the Pencil in the Tools group, then drag on the canvas to draw.",
-    "draw_shape": "Pick a shape in the Shapes group (line, rectangle, ellipse, triangle and so on), then drag on the canvas to place it; drag its handles to resize.",
+    "draw_shape": "Pick a shape in the Shapes group (line, rectangle, ellipse, triangle and so on), then drag on the canvas to place it; drag its handles to resize. It stays selected until you pick another tool, which keeps it.",
     "add_text": "Pick the Text tool (the A icon) in the Tools group, click the canvas where the text goes, then type in the text box that appears.",
-    "fill_color": "Pick the Fill tool (the bucket icon), pick a color in the Colors palette, then click inside an enclosed area."
+    "fill_color": "Pick the Fill tool (the bucket icon), pick a color in the Colors palette, then click inside an enclosed area. Picking the Fill tool also keeps a shape that is still selected."
   },
   "layout": {
     "toolbar": "top, under the title bar: tool groups such as Selection, Image, Tools, Brushes, Shapes, Size and Colors",
@@ -38,6 +38,7 @@
     "status_bar": "bottom: pointer position and canvas size"
   },
   "tips": [
+    "A shape you just drew stays selected, with handles, until you pick another tool. Escape deletes it then, so to keep it pick the next tool instead of pressing Escape.",
     "Microsoft publishes no keyboard-shortcut page for the current Paint app, so only general Windows keys are listed; pick tools by their names in the toolbar.",
     "The canvas is a drawing surface: read it with a screenshot and draw with drags planned from that image.",
     "Choose the tool first (Pencil for freehand, a shape for geometry), then act on the canvas.",
@@ -47,5 +48,5 @@
   "sources": [
     "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
   ],
-  "lastVerified": "2026-11-18"
+  "lastVerified": "2026-12-18"
 }
